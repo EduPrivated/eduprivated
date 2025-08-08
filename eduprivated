@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: eduprivated
+    env: node
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: npm run render-build
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+# EduPrivated – MVP (Frontend + Backend)
+
+Plataforma mínima de mensajes anónimos (texto y audio con filtros) para EduCast.
+
+## Requisitos
+- Node.js 18+ y npm
+
+## Estructura
+- `frontend/` React + Vite. Graba audio, aplica filtros (robot, grave, helio) y envía a `/api/submit`.
+- `backend/` Express + Multer. Guarda los envíos en `backend/storage/` (JSON + audio).
+
+## Desarrollo
+Terminal 1:
+```bash
+cd backend
+npm install
+npm run dev
+```
+Terminal 2:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Abrí `http://localhost:5173`
+
+## Producción (Render)
+1) Subí este repo a GitHub (o importalo).  
+2) En Render → New → **Blueprint** → Import from repo.  
+3) Dale Deploy (lee `render.yaml`).  
+4) Render te da un link público.
+
+## PWA (instalable)
+Ya incluye manifest y service worker. En móviles podés “Agregar a pantalla de inicio”.
